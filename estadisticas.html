@@ -142,6 +142,13 @@
   .match-body h3{font-family:"Bebas Neue",Impact,sans-serif;font-size:22px;letter-spacing:1px;margin:18px 0 8px;display:flex;align-items:center;gap:8px}
   .match-body h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--teal)}
   .match-body h3.them::before{background:var(--gold)}
+  .scorers{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:12px 0 2px;font-size:13px;color:#cfd6ee}
+  .scorers .sc-side{flex:1 1 220px;min-width:0}
+  .scorers .sc-side.opp{text-align:right}
+  .scorers b{color:var(--white)}
+  .scorers small{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+  .partial-note{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);font-size:12px}
+  @media(max-width:600px){.scorers .sc-side.opp{text-align:left}}
 
   /* ---------- TABLES ---------- */
   .tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.15)}
@@ -193,14 +200,21 @@
   /* ---------- VESTUARIO ---------- */
   .flag-sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
   .flags-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px;align-items:start}
-  .pcard{padding:18px}
-  .pcard-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .pcard{padding:14px 18px}
+  .pcard-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:6px 12px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .pcard-head .meta-row{grid-column:2 / 4;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pcard-head .av{grid-row:1 / 3}
+  .pcard-head::-webkit-details-marker{display:none}
+  .pcard-head .chev{color:var(--muted);font-size:14px;transition:transform .2s}
+  .pcard[open] .chev{transform:rotate(180deg)}
+  .pcard[open] .pcard-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .pcard-head:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:10px}
   .pcard-head .av{width:48px;height:48px;font-size:16px}
   .pcard-head .who{flex:1;min-width:0}
   .pcard-head .who b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-size:28px;letter-spacing:1px;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pcard-head .who small{color:var(--muted);font-size:12px}
   .pcard-head .cnt{display:flex;gap:6px}
-  .pcard-head .cnt span{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px}
+  .pcard-head .cnt span{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
   .cnt .r{background:rgba(226,70,63,.18);color:#ff8a84} .cnt .g{background:rgba(34,195,166,.18);color:var(--win)}
   .flag{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px;border-radius:14px;margin-top:10px;background:rgba(226,70,63,.08);border:1px solid rgba(226,70,63,.28)}
   .flag.green{background:rgba(34,195,166,.08);border-color:rgba(34,195,166,.3)}
@@ -601,6 +615,21 @@ function vsBars(x){
   return `<div class="vsbars">${rows.map(([l, u, t]) => { const max = Math.max(u, t, 1);
     return `<div class="vsrow"><span class="n">${u}</span><span class="bar l"><i style="width:${u/max*100}%"></i></span><span class="lbl">${l}</span><span class="bar r"><i style="width:${t/max*100}%"></i></span><span class="n r">${t}</span></div>`; }).join("")}</div>`;
 }
+/* Goleadores de un equipo en un partido: de las stats por jugador o, en partidos recuperados, de x.us.scorers */
+function scorersOf(side){
+  const fromPlayers = (side.players || []).filter(p => p.goals > 0).sort((a, b) => b.goals - a.goals).map(p => ({name:p.name, goals:p.goals}));
+  return fromPlayers.length ? fromPlayers : (side.scorers || []);
+}
+function scorersHtml(x){
+  const fmt = l => l.map(g => g.goals > 1 ? `${esc(g.name)} <b>(${g.goals})</b>` : esc(g.name)).join(", ");
+  const us = scorersOf(x.us), op = scorersOf(x.opp);
+  if (!us.length && !op.length) return "";
+  return `<div class="scorers">
+    <div class="sc-side"><small>⚽ Goles ${esc(DATA.club.name)}</small>${us.length ? fmt(us) : "—"}</div>
+    ${op.length ? `<div class="sc-side opp"><small>⚽ Goles ${esc(x.opp.name)}</small>${fmt(op)}</div>` : ""}
+  </div>`;
+}
+
 function renderPartidos(){
   const el = document.getElementById("tab-partidos");
   const types = [...new Set(DATA.matches.map(m => m.type))];
@@ -621,11 +650,13 @@ function renderPartidos(){
           <span class="meta"><span>${fmtDate(x.ts)}</span><span class="tags"><span class="tag res">${RES_LONG[x.result]}</span><span class="tag">${TYPE[x.type] || x.type}</span>${x.dnf ? `<span class="tag dnf">Abandono</span>` : ""}</span></span>
         </summary>
         <div class="match-body">
-          ${vsBars(x)}
+          ${scorersHtml(x)}
+          ${x.partial ? `<p class="partial-note">Partido recuperado del tracker: sin estadísticas por jugador${x.tsEstimated ? " y con hora aproximada" : ""}.</p>` : ""}
+          ${x.partial ? "" : `${vsBars(x)}
           <h3>${esc(DATA.club.name)}</h3>
           <div class="tbl-wrap" id="mt-us-${esc(x.id)}"></div>
           <h3 class="them">${esc(x.opp.name)}</h3>
-          <div class="tbl-wrap" id="mt-op-${esc(x.id)}"></div>
+          <div class="tbl-wrap" id="mt-op-${esc(x.id)}"></div>`}
         </div>
       </details>`).join("") || `<p class="empty">No hay partidos de este tipo.</p>`}`;
   el.querySelectorAll(".filters button").forEach(b => b.onclick = () => { matchFilter = b.dataset.f; renderPartidos(); });
@@ -634,6 +665,7 @@ function renderPartidos(){
     d.dataset.ready = 1;
     const x = DATA.matches.find(m => "m-" + m.id === d.id);
     const opts = {sortKey:"r", rowClass:p => p.mom ? "mvp" : ""};
+    if (x.partial) return;
     sortableTable("mt-us-" + x.id, matchCols(), x.us.players, opts);
     sortableTable("mt-op-" + x.id, matchCols(), x.opp.players, opts);
   }));
@@ -726,6 +758,26 @@ function playerFlags(p, ctx){
     green("🎯", "Instinto asesino", "Cuando chuta, tiembla la red",
       `Convierte el <b>${p.shotSuccessRate}%</b> de sus tiros: <b>${p.goals}</b> goles con el club.`, p.shotSuccessRate / 100);
 
+  if (p.passesMade >= 80 && ctx.passPctAvg && p.passSuccessRate <= ctx.passPctAvg - 8)
+    red("🎁", "Repartidor de regalos", "Pase al rival, pase con cariño",
+      `Acierta el <b>${p.passSuccessRate}%</b> de sus pases cuando la media del vestuario es <b>${f1(ctx.passPctAvg)}%</b>. Hay rivales que le deben una cena.`, Math.min(1, (ctx.passPctAvg - p.passSuccessRate) / 20));
+
+  if (p.goals >= 4 && p.assists < p.goals / 4)
+    red("🐺", "Lobo solitario", "Gol sí, asistencia ni en sueños",
+      `<b>${p.goals}</b> goles y solo <b>${p.assists}</b> asistencia${p.assists === 1 ? "" : "s"}. Los pases, para los demás.`, Math.min(1, 1 - (p.assists / p.goals)));
+
+  if (gp >= 5 && p.assists >= p.goals * 1.5 && p.assists / gp >= 0.5)
+    green("🍽️", "El Camarero", "Sirve los goles en bandeja",
+      `<b>${p.assists}</b> asistencias frente a <b>${p.goals}</b> goles: reparte <b>${f1(p.assists / gp)}</b> por partido. El delantero solo tiene que empujarla.`, Math.min(1, p.assists / Math.max(1, p.goals) / 3));
+
+  if (ctx.clubGp >= 8 && gp >= ctx.clubGp * 0.9)
+    green("📌", "El Fijo", "Si hay partido, está él",
+      `Ha jugado <b>${gp}</b> de los <b>${ctx.clubGp}</b> partidos del club (${pct(gp / ctx.clubGp)}%). Puntualidad de reloj suizo.`, 0.6);
+
+  if (ctx.mvpHunter === p.name)
+    green("🏆", "Cazador de MVP", "La vitrina no da abasto",
+      `<b>${p.mom}</b> MVP en ${gp} partidos: se lleva el premio en <b>${pct(p.mom / gp)}%</b> de los que juega, el mejor ratio del vestuario.`, 0.75);
+
   if (!F.length) return [{kind:"neutral", ico:"😐", title:"Sin expediente", tag:"Ni fu ni fa", text:"No destaca ni para bien ni para mal. De momento.", w:0}];
   /* Máximo 3 por jugador: la roja y la verde más fuertes primero, luego la siguiente con más peso */
   const by = k => F.filter(f => f.kind === k).sort((x, y) => y.w - x.w);
@@ -748,6 +800,8 @@ function renderVestuario(){
     ghost: best(withGames, p => -agg[p.name].actions),
     shotHog: best(P.filter(p => agg[p.name].teamShots > 0), p => agg[p.name].shots / agg[p.name].teamShots),
     jinx: best(P.filter(p => p.gamesPlayed >= 4), p => -p.winRate),
+    passPctAvg: (() => { const L = P.filter(p => p.passesMade >= 50); return L.length >= 3 ? L.reduce((t, p) => t + p.passSuccessRate, 0) / L.length : 0; })(),
+    mvpHunter: best(P.filter(p => p.gamesPlayed >= 5 && p.mom >= 2), p => p.mom / p.gamesPlayed),
     topRated: best(P.filter(p => p.gamesPlayed >= 2), p => p.ratingAve)
   };
   const cards = P.map(p => ({p, flags: playerFlags(p, ctx)}))
@@ -758,20 +812,21 @@ function renderVestuario(){
 
   document.getElementById("tab-vestuario").innerHTML = `
     <h2 class="title">El vestuario al desnudo</h2>
-    <p class="note">Informes generados automáticamente con las estadísticas de cada jugador. Con cariño… más o menos.</p>
+    <p class="note">Informes generados automáticamente con las estadísticas de cada jugador. Pulsa un nombre para ver sus banderas. Con cariño… más o menos.</p>
     <div class="flag-sum"><span class="pill">🚩 <b class="l">${reds}</b> banderas rojas</span><span class="pill">✅ <b class="w">${greens}</b> banderas verdes</span></div>
     <div class="flags-grid">${cards.map(({p, flags}) => `
-      <article class="pcard box">
-        <div class="pcard-head">
+      <details class="pcard box">
+        <summary class="pcard-head">
           <span class="av ${lineOf(p)[1]}">${esc(initials(p.proName || p.name))}</span>
           <span class="who"><b>${esc(p.proName || p.name)}</b><small>${esc(p.name)} · ${p.gamesPlayed} PJ · nota ${fmtR(p.ratingAve)}</small></span>
-          ${posBadge(p)}
-        </div>
+          <span class="chev" aria-hidden="true">▼</span>
+          <span class="meta-row"><span class="cnt">${flags.some(f => f.kind === "red") ? `<span class="r">🚩 ${flags.filter(f => f.kind === "red").length}</span>` : ""}${flags.some(f => f.kind === "green") ? `<span class="g">✅ ${flags.filter(f => f.kind === "green").length}</span>` : ""}</span>${posBadge(p)}</span>
+        </summary>
         ${flags.map(f => `<div class="flag ${f.kind}">
           <span class="ic" aria-hidden="true">${f.ico}</span>
           <div><span class="k">${K[f.kind]}</span><h4>${f.title}</h4><em>${f.tag}</em><p>${f.text}</p></div>
         </div>`).join("")}
-      </article>`).join("") || `<p class="empty">Sin jugadores todavía.</p>`}</div>`;
+      </details>`).join("") || `<p class="empty">Sin jugadores todavía.</p>`}</div>`;
 }
 
 /* ================== RANKINGS ================== */
