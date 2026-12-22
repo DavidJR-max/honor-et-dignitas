@@ -2,270 +2,344 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mysting Team FC · Mercado de fichajes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mysting Team FC · Web oficial</title>
+<meta name="description" content="Web oficial del Mysting Team FC, club de Clubes Pro de EA FC: resultados, plantilla, fichajes y estadísticas.">
+<meta name="theme-color" content="#0e1c2f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/club.css">
 <style>
-  :root{
-    --navy:#0b1230; --navy2:#121c48; --kit:#1c2a72; --teal:#22c3a6; --teal2:#1a8f9e;
-    --gold:#f2c14e; --white:#f4f6fb; --muted:#9aa6c9; --red:#e2463f;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:Inter,system-ui,sans-serif;color:var(--white);
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(34,195,166,.18), transparent 60%),
-      radial-gradient(900px 500px at -10% 30%, rgba(26,143,158,.15), transparent 60%),
-      var(--navy);
-    min-height:100vh; line-height:1.55;
-  }
-  .wrap{max-width:1150px;margin:0 auto;padding:0 20px}
+  /* ---------- PORTADA: MATCH CENTRE ---------- */
+  .matchday{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+  .matchday::before{content:"";position:absolute;inset:0;background-image:var(--kit-pattern);background-size:56px 36px;
+    -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 85%);mask-image:linear-gradient(100deg,transparent 30%,#000 85%);opacity:.9}
+  .matchday .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;padding-top:44px;padding-bottom:44px;align-items:center}
+  .md-label{font:600 15px/1.3 var(--body);color:var(--on-ink-muted)}
+  .md-label b{color:#fff;font-weight:700}
+  .board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:22px;margin:22px 0 18px}
+  .board .team{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0}
+  .board .team svg{width:92px;height:110px}
+  .board .team .opp-crest{width:84px;height:100px}
+  .board .team b{font:800 22px/1.05 var(--display);text-transform:uppercase;letter-spacing:.3px;max-width:100%;overflow-wrap:anywhere}
+  .board .score{font:800 clamp(72px,11vw,128px)/.85 var(--display);letter-spacing:-2px;display:flex;gap:.12em;align-items:center;font-variant-numeric:tabular-nums}
+  .board .score i{font-style:normal;color:var(--on-ink-muted);font-weight:600;font-size:.5em}
+  .md-result{display:inline-block;padding:4px 12px;border-radius:4px;font:700 14px var(--body);background:var(--res,var(--teal));color:#fff}
+  .md-foot{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;color:var(--on-ink-muted);font-size:15px}
+  .md-foot .goals b{color:#fff;font-weight:600}
+  .md-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 
-  /* ---------- HERO ---------- */
-  header.hero{padding:56px 0 30px;text-align:center;position:relative;overflow:hidden}
-  .hero .crest{width:150px;height:auto;filter:drop-shadow(0 10px 30px rgba(34,195,166,.35));animation:float 5s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-8px)}}
-  .hero h1{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:clamp(48px,9vw,104px);letter-spacing:3px;line-height:.95;margin-top:14px}
-  .hero h1 span{color:var(--teal)}
-  .hero .sub{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:clamp(20px,3vw,30px);letter-spacing:6px;color:var(--muted)}
-  .hero p.lead{max-width:680px;margin:18px auto 0;color:#cfd6ee}
-  .stats-link{display:inline-block;margin-top:14px;padding:10px 20px;border-radius:999px;background:var(--teal);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:transform .2s}
-  .stats-link:hover{transform:translateY(-2px)}
+  .season{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:22px}
+  .season h2{font:800 26px/1 var(--display);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .season h2 small{font:500 13px var(--body);color:var(--on-ink-muted);text-transform:none}
+  .season dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;margin-top:18px}
+  .season dt{font-size:13px;color:var(--on-ink-muted)}
+  .season dd{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+  .season .wdl{margin-top:18px}
+  .season .form{margin-top:16px}
+  .season .form span{flex:0 0 100%;font-size:13px;color:var(--on-ink-muted);margin-bottom:2px}
 
-  /* ---------- CTA ESTADÍSTICAS ---------- */
-  .stats-cta{
-    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:40px;padding:26px 28px;
-    border-radius:22px;text-decoration:none;color:var(--white);position:relative;overflow:hidden;
-    background:linear-gradient(120deg,rgba(34,195,166,.28),rgba(28,42,114,.75) 55%,rgba(11,18,48,.9));
-    border:2px solid var(--teal);box-shadow:0 0 0 6px rgba(34,195,166,.08),0 20px 50px rgba(0,0,0,.45);
-    transition:transform .25s,box-shadow .25s
-  }
-  .stats-cta:hover{transform:translateY(-3px);box-shadow:0 0 0 8px rgba(34,195,166,.14),0 26px 60px rgba(0,0,0,.5)}
-  .stats-cta::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.1) 50%,transparent 65%);background-size:250% 100%;animation:shine 5s ease-in-out infinite;pointer-events:none}
-  .stats-cta .new{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 10px;border-radius:999px}
-  .stats-cta h2{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:clamp(36px,5vw,54px);letter-spacing:2px;line-height:1;margin:8px 0 6px}
-  .stats-cta h2 span{color:var(--teal)}
-  .stats-cta p{color:#cfd6ee;font-size:15px;max-width:560px}
-  .cta-nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .cta-nums div{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 14px;min-width:86px}
-  .cta-nums b{display:block;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:30px;line-height:1}
-  .cta-nums small{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
-  .cta-go{display:grid;place-items:center;align-content:center;width:132px;height:132px;border-radius:50%;background:var(--teal);color:var(--navy);font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;text-align:center;line-height:1.2;animation:pulse 2.2s ease-in-out infinite}
-  .cta-go span{font-size:34px;display:block}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,195,166,.55)}60%{box-shadow:0 0 0 18px rgba(34,195,166,0)}}
-  /* ---------- COMUNICADO DE CRISIS ---------- */
-  .crisis{position:relative;overflow:hidden;margin-top:30px;padding:30px;border-radius:22px;
-    background:linear-gradient(135deg,rgba(226,70,63,.22),rgba(28,42,114,.55) 45%,rgba(11,18,48,.9));
-    border:2px solid rgba(226,70,63,.6);box-shadow:0 20px 50px rgba(0,0,0,.45)}
-  .crisis::before{content:"CRISIS";position:absolute;right:-20px;top:-34px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:200px;color:rgba(226,70,63,.08);line-height:1;pointer-events:none}
-  .crisis .tape{position:absolute;top:22px;right:-48px;transform:rotate(35deg);background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:3px;padding:6px 60px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-  .crisis .kicker{color:#ff8a84}
-  .crisis-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:18px 0 20px}
-  .crisis-stats div{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;text-align:center}
-  .crisis-stats b{display:block;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:34px;line-height:1}
-  .crisis-stats small{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
-  .crisis-stats .bad b{color:#ff8a84} .crisis-stats .good b{color:var(--teal)}
-  .crisis h3{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:28px;letter-spacing:1px;margin:18px 0 8px;color:var(--gold)}
-  .crisis ul{list-style:none;display:grid;gap:8px;margin-bottom:12px}
-  .crisis li{padding:10px 14px 10px 40px;position:relative;background:rgba(255,255,255,.04);border-radius:10px;color:#dde3f5}
-  .crisis li::before{content:"📌";position:absolute;left:12px;top:10px}
-  .crisis .comm{max-width:860px}
-  .crisis a{color:var(--teal);font-weight:800}
-  @media (max-width:820px){.crisis{padding:22px 16px}.crisis .kicker{padding-right:64px}.crisis .tape{font-size:10px;right:-56px;top:16px}}
-  .fab{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--teal);color:var(--navy);font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pulse 2.2s ease-in-out infinite;transition:opacity .3s,transform .3s}
-  .fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
-  @media (prefers-reduced-motion:reduce){.cta-go,.fab,.stats-cta::before{animation:none}}
-  .badge{display:inline-block;margin-top:22px;padding:8px 16px;border:1px solid var(--teal);border-radius:999px;font-weight:800;font-size:13px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+  /* ---------- ACTUALIDAD ---------- */
+  .news{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+  .story{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .story .pic{position:relative;aspect-ratio:16/8;background:var(--ink2);color:#fff;display:grid;place-items:center;overflow:hidden}
+  .story .pic::before{content:"";position:absolute;inset:0;background-image:var(--kit-pattern);background-size:56px 36px;opacity:.55}
+  .story .pic .big{position:relative;font:800 clamp(64px,9vw,108px)/1 var(--display);letter-spacing:-1px;display:flex;gap:28px;align-items:center}
+  .story .pic .mvp{position:relative;text-align:center;padding:20px}
+  .story .pic .mvp small{display:block;font:600 16px var(--body);color:var(--on-ink-muted)}
+  .story .pic .mvp b{display:block;font:800 clamp(44px,6vw,72px)/.95 var(--display);text-transform:uppercase}
+  .story .pic .mvp span{display:inline-block;margin-top:10px;padding:2px 12px;border-radius:4px;background:var(--teal);font:800 26px var(--display)}
+  .story .txt{padding:22px 24px 24px}
+  .story .cat{font:700 13px var(--body);color:var(--teal-dark)}
+  .story h3{font:800 clamp(26px,3vw,34px)/1.05 var(--display);text-transform:uppercase;margin:6px 0 10px}
+  .story p{color:var(--text-2);margin-bottom:10px;max-width:68ch}
+  .story time{font-size:13px;color:var(--muted)}
 
-  /* ---------- TICKER ---------- */
-  .ticker{background:var(--teal);color:var(--navy);overflow:hidden;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:14px;margin:26px 0 0}
-  .ticker div{display:inline-block;padding:10px 0;animation:scroll 45s linear infinite}
-  .ticker span{margin:0 28px}
-  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .side-news{display:grid;gap:14px}
+  .brief{display:block;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:inherit}
+  .brief:hover{border-color:var(--teal)}
+  .brief:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .brief .cat{font:700 13px var(--body);color:var(--teal-dark)}
+  .brief .cat.alert{color:var(--loss)}
+  .brief h3{font:700 21px/1.1 var(--display);text-transform:uppercase;margin-top:4px}
+  .brief time{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+  .wire{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .wire h3{font:800 20px var(--display);text-transform:uppercase;margin-bottom:6px}
+  .wire li{list-style:none;padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--text-2)}
+  .wire li:first-child{border-top:0}
 
-  /* ---------- LINEUP ---------- */
-  .section-title{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:44px;letter-spacing:2px;margin:56px 0 18px;display:flex;align-items:center;gap:14px}
-  .section-title::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--teal),transparent)}
-  .pitch{
-    position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;
-    background:repeating-linear-gradient(90deg,#16683f 0 10%,#1a7647 10% 20%);
-    border:3px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.4)
-  }
+  /* Comunicado de crisis (artículo desplegable) */
+  .crisis{margin-top:24px;background:var(--white);border:1px solid var(--line);border-left:6px solid var(--loss);border-radius:10px;scroll-margin-top:90px}
+  .crisis summary{list-style:none;cursor:pointer;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+  .crisis summary::-webkit-details-marker{display:none}
+  .crisis summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+  .crisis summary .cat{font:700 13px var(--body);color:var(--loss)}
+  .crisis summary h3{font:800 clamp(24px,3vw,32px)/1.05 var(--display);text-transform:uppercase;margin:4px 0 6px}
+  .crisis summary .more{font:700 14px var(--body);color:var(--teal-dark);white-space:nowrap}
+  .crisis summary .more::after{content:" +";}
+  .crisis[open] summary .more::after{content:" −"}
+  .crisis .body{padding:0 24px 26px;max-width:78ch}
+  .crisis .body p,.crisis .body li{color:var(--text-2);margin-bottom:12px}
+  .crisis .body ul{padding-left:20px}
+  .crisis .body h4{font:800 24px var(--display);text-transform:uppercase;margin:18px 0 8px}
+  .crisis .body a{color:var(--teal-dark);font-weight:600}
+  .crisis-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:4px 0 18px}
+  .crisis-stats div{background:var(--paper);padding:10px 12px}
+  .crisis-stats b{display:block;font:800 28px/1 var(--display)}
+  .crisis-stats small{font-size:12px;color:var(--muted)}
+  .crisis-stats .bad b{color:var(--loss)} .crisis-stats .good b{color:var(--win)}
+  .welcome{font:800 italic 26px var(--display);color:var(--teal-dark);text-transform:uppercase;margin-top:6px}
+  .sig{margin-top:10px;font-style:italic;color:var(--muted);font-size:14px}
+
+  /* ---------- PRIMER EQUIPO ---------- */
+  .squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .pl{position:relative;background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit}
+  .pl:hover{border-color:var(--teal)}
+  .pl:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .pl .top{position:relative;height:150px;background:var(--ink2);color:#fff;overflow:hidden}
+  .pl .top::before{content:"";position:absolute;inset:0;background-image:var(--kit-pattern);background-size:56px 36px;opacity:.6}
+  .pl .ovr{position:absolute;left:16px;top:12px;font:800 54px/1 var(--display)}
+  .pl .ovr small{display:block;font:700 15px var(--display);color:var(--on-ink-muted);letter-spacing:.5px}
+  .pl .ini{position:absolute;right:-6px;bottom:-26px;font:800 italic 120px/1 var(--display);color:rgba(255,255,255,.1)}
+  .pl .who{padding:14px 16px 4px}
+  .pl .who b{display:block;font:800 26px/1 var(--display);text-transform:uppercase}
+  .pl .who small{font-size:13px;color:var(--muted)}
+  .pl dl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 16px 16px;text-align:center}
+  .pl dt{font-size:12px;color:var(--muted)}
+  .pl dd{font:800 22px/1.1 var(--display)}
+
+  /* ---------- BANDA DE ESTADÍSTICAS ---------- */
+  .statband{background:var(--ink);color:#fff;position:relative;overflow:hidden;margin-top:72px}
+  .statband::before{content:"";position:absolute;inset:0;background-image:var(--kit-pattern);background-size:56px 36px;-webkit-mask-image:linear-gradient(90deg,#000,transparent 60%);mask-image:linear-gradient(90deg,#000,transparent 60%);opacity:.7}
+  .statband .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+  .statband h2{font:800 clamp(34px,4.6vw,52px)/1 var(--display);text-transform:uppercase}
+  .statband p{color:var(--on-ink-muted);margin-top:8px;max-width:60ch}
+  .statband .nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:20px}
+  .statband .nums b{display:block;font:800 38px/1 var(--display);font-variant-numeric:tabular-nums}
+  .statband .nums small{font-size:13px;color:var(--on-ink-muted)}
+
+  /* ---------- FICHAJES ---------- */
+  .pitch{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;
+    background:repeating-linear-gradient(90deg,#1d6b45 0 10%,#22774d 10% 20%)}
   .pitch svg.lines{position:absolute;inset:0;width:100%;height:100%}
   .dot{position:absolute;transform:translate(-50%,-50%);text-align:center;text-decoration:none;color:#fff}
-  .dot b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto;border-radius:50%;background:var(--kit);border:3px solid var(--teal);font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:24px;transition:transform .2s}
-  .dot.gk b{background:#38b23a;border-color:#fff}
-  .dot:hover b{transform:scale(1.15)}
-  .dot small{display:block;margin-top:4px;font-weight:800;font-size:12px;text-shadow:0 1px 4px #000;white-space:nowrap}
-  .dot.ghost b{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.5);color:rgba(255,255,255,.7)}
+  .dot b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto;border-radius:50%;background:var(--ink);border:3px solid #fff;font:800 22px var(--display)}
+  .dot.gk b{background:#2fae4a}
+  .dot:hover b,.dot:focus-visible b{background:var(--teal)}
+  .dot:focus-visible{outline:none}
+  .dot small{display:block;margin-top:4px;font:700 14px var(--display);text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
+  .dot.ghost b{background:rgba(255,255,255,.12);border:2px dashed rgba(255,255,255,.6);color:rgba(255,255,255,.8)}
 
-  /* ---------- SIGNINGS ---------- */
-  .signing{
-    display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:start;
-    background:linear-gradient(135deg,rgba(28,42,114,.55),rgba(11,18,48,.8));
-    border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px;margin-bottom:30px;
-    position:relative;overflow:hidden;scroll-margin-top:20px
-  }
-  .signing::before{content:attr(data-num);position:absolute;right:-10px;top:-40px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:260px;color:rgba(255,255,255,.035);line-height:1;pointer-events:none}
-  .signing:nth-child(even){grid-template-columns:1fr 300px}
-  .signing:nth-child(even) .card{order:2}
-
-  /* Player card */
-  .card{
-    position:relative;width:300px;height:420px;border-radius:20px;overflow:hidden;
-    background:linear-gradient(160deg,#2b3d9a 0%,#121c48 55%,#0a1030 100%);
-    border:2px solid var(--gold);
-    box-shadow:0 0 0 6px rgba(242,193,78,.12),0 25px 50px rgba(0,0,0,.5);
-    transition:transform .35s
-  }
-  .card:hover{transform:rotate(-1.5deg) scale(1.02)}
-  .card.gk{background:linear-gradient(160deg,#2f9f3a 0%,#155c2a 55%,#0a2a14 100%)}
-  .card .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%);background-size:250% 100%;animation:shine 6s ease-in-out infinite}
-  @keyframes shine{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
-  .card .num{position:absolute;left:18px;top:14px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:64px;line-height:1;color:var(--gold)}
-  .card .pos{position:absolute;left:20px;top:76px;font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:26px;letter-spacing:1px}
-  .card .flag{position:absolute;left:20px;top:110px;width:38px;height:26px;border-radius:3px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .signing{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px;margin-top:20px;scroll-margin-top:90px}
+  .card{position:relative;width:300px;height:420px;border-radius:14px;overflow:hidden;color:#fff;
+    background:linear-gradient(165deg,#1d3a57 0%,var(--ink) 60%,#09131f 100%)}
+  .card::before{content:"";position:absolute;inset:0;background-image:var(--kit-pattern);background-size:44px 28px;opacity:.45}
+  .card.gk{background:linear-gradient(165deg,#2fae4a 0%,#17652b 60%,#0b3115 100%)}
+  .card .num{position:absolute;left:18px;top:12px;font:800 64px/1 var(--display)}
+  .card .pos{position:absolute;left:20px;top:76px;font:700 24px var(--display)}
+  .card .flag{position:absolute;left:20px;top:110px;width:38px;height:26px;border-radius:3px;overflow:hidden}
   .card .mini-crest{position:absolute;left:22px;top:146px;width:34px}
   .card .avatar{position:absolute;right:-6px;top:18px;width:240px;height:290px}
-  .card .plate{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 16px;background:linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,.1));text-align:center;border-top:1px solid rgba(242,193,78,.5)}
-  .card .plate .first{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;font-weight:600}
-  .card .plate .last{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:36px;line-height:1;letter-spacing:1px}
-  .card .plate .stats{display:flex;justify-content:center;gap:12px;margin-top:6px;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.5px}
-  .card .stamp{position:absolute;right:14px;top:16px;transform:rotate(12deg);border:3px solid var(--red);color:var(--red);font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:20px;letter-spacing:2px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.25)}
-
-  /* Communiqué */
-  .comm .kicker{font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
-  .comm h2{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:clamp(38px,5vw,56px);line-height:1;letter-spacing:1px;margin:6px 0 4px}
+  .card .plate{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 16px;background:rgba(0,0,0,.45);text-align:center}
+  .card .plate .first{font-size:13px;color:var(--on-ink-muted);font-weight:500}
+  .card .plate .last{font:800 36px/1 var(--display);text-transform:uppercase}
+  .card .plate .stats{display:flex;justify-content:center;gap:12px;margin-top:6px;font:700 15px var(--display);color:#8fe0d6}
+  .card .stamp{position:absolute;right:14px;top:16px;transform:rotate(10deg);border:3px solid #fff;color:#fff;font:800 20px var(--display);padding:0 8px;border-radius:4px}
+  .comm .cat{font:700 13px var(--body);color:var(--teal-dark)}
+  .comm h3{font:800 clamp(30px,3.6vw,42px)/1 var(--display);text-transform:uppercase;margin:6px 0 6px}
   .comm .meta{color:var(--muted);font-size:14px;margin-bottom:16px}
-  .comm .meta strong{color:var(--white)}
-  .comm p{margin-bottom:12px;color:#dde3f5}
-  .comm p.welcome{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-size:30px;letter-spacing:1px;color:var(--gold);margin-top:8px}
-  .sig{margin-top:14px;font-style:italic;color:var(--muted);font-size:14px}
+  .comm .meta strong{color:var(--text)}
+  .comm p{margin-bottom:12px;color:var(--text-2);max-width:72ch}
 
-  footer{text-align:center;padding:50px 20px 60px;color:var(--muted);font-size:14px}
-  footer .crest{width:60px;opacity:.7;margin-bottom:10px}
-
+  @media (max-width:900px){
+    .matchday .wrap,.news,.statband .wrap{grid-template-columns:1fr}
+    .crisis-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
   @media (max-width:820px){
-    .signing,.signing:nth-child(even){grid-template-columns:1fr;padding:22px}
-    .signing:nth-child(even) .card{order:0}
+    .signing{grid-template-columns:1fr;padding:20px}
     .card{margin:0 auto}
-    .stats-cta{grid-template-columns:1fr;padding:22px 18px;text-align:center}
-    .stats-cta p{margin:0 auto}
-    .cta-nums{justify-content:center}
-    .cta-go{margin:0 auto;width:auto;height:auto;border-radius:999px;padding:12px 22px;display:flex;gap:8px}
-    .cta-go span{font-size:20px}
-    .dot b{width:34px;height:34px;font-size:18px}
-    .dot small{font-size:10px}
+  }
+  @media (max-width:560px){
+    .matchday .wrap{padding-top:28px;padding-bottom:30px;gap:26px}
+    .board{gap:10px}
+    .board .team svg{width:62px;height:74px}
+    .board .team .opp-crest{width:58px;height:70px}
+    .board .team b{font-size:16px}
+    .crisis summary{grid-template-columns:1fr;padding:18px}
+    .crisis .body{padding:0 18px 20px}
+    .dot b{width:32px;height:32px;font-size:17px;border-width:2px}
+    .dot small{font-size:11px}
+    .pitch{aspect-ratio:4/3}
+    .squad{gap:10px}
+    .pl .top{height:100px}
+    .pl .ovr{font-size:42px;left:12px;top:8px}
+    .pl .ini{font-size:90px;bottom:-20px}
+    .pl .who{padding:10px 12px 2px}
+    .pl .who b{font-size:21px}
+    .pl .who small{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .pl dl{padding:8px 8px 12px;gap:2px}
+    .pl dt{font-size:11px}
+    .pl dd{font-size:18px}
   }
 </style>
 </head>
 <body>
 
-<!-- Escudo recreado en SVG (reutilizable) -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="crest" viewBox="0 0 200 240">
-      <path d="M100 6 L190 44 Q192 150 100 234 Q8 150 10 44 Z" fill="#fff"/>
-      <path d="M100 18 L178 51 Q178 145 100 218 Q22 145 22 51 Z" fill="#0d0d12"/>
-      <text x="100" y="92" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="34" fill="#fff" letter-spacing="1">MYSTING</text>
-      <text x="100" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="13" fill="#fff" letter-spacing="4">TEAM FC</text>
-      <!-- Águila estilizada -->
-      <path d="M70 190 Q58 150 78 128 Q96 112 122 120 L146 128 L128 134 Q134 140 128 146 L114 144 Q122 160 112 180 Q100 196 70 190 Z" fill="#fff"/>
-      <path d="M122 120 L146 128 L128 134 Z" fill="#f2c14e"/>
-      <path d="M128 134 Q118 138 108 136" stroke="#e2463f" stroke-width="3" fill="none"/>
-      <circle cx="118" cy="127" r="3" fill="#0d0d12"/>
-      <path d="M78 150 Q90 156 84 170 M88 140 Q100 148 94 162" stroke="#0d0d12" stroke-width="3" fill="none"/>
-    </symbol>
-  </defs>
-</svg>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="hero">
+<header class="site">
   <div class="wrap">
-    <svg class="crest"><use href="#crest"/></svg>
-    <h1>MYSTING <span>TEAM</span> FC</h1>
-    <div class="sub">Comunicados oficiales · Mercado de fichajes 26/27</div>
-    <p class="lead">La Dirección Deportiva, tras una exhaustiva auditoría de lo que pasó la temporada pasada (mejor no hablar de ello), presenta a las nuevas incorporaciones del club. Ninguno ha jugado nunca con nosotros, y eso ya es una ventaja competitiva.</p>
-    <span class="badge">7 fichajes · 0 € gastados · 0 lecciones aprendidas</span>
-    <br><a class="stats-link" href="estadisticas.html">📊 Estadísticas del club</a>
+    <a class="brand" href="./" aria-label="Mysting Team FC, inicio">
+      <svg aria-hidden="true"><use href="#crest"/></svg>
+      <span>Mysting Team FC</span>
+    </a>
+    <a class="m-cta" href="estadisticas.html">Estadísticas</a>
+    <nav aria-label="Principal">
+      <a href="#actualidad">Actualidad</a>
+      <a href="#plantilla">Primer equipo</a>
+      <a href="#fichajes">Fichajes</a>
+      <a class="nav-cta" href="estadisticas.html">Estadísticas</a>
+    </nav>
   </div>
-  <div class="ticker"><div id="ticker"></div></div>
 </header>
 
-<main class="wrap">
+<main id="contenido">
 
-  <a class="stats-cta" href="estadisticas.html" id="stats-cta">
-    <div>
-      <span class="new">NUEVO · DATOS REALES DE EA</span>
-      <h2>Estadísticas <span>del club</span></h2>
-      <p>Todos nuestros partidos, las notas de cada jugador, el pichichi, los MVPs y la plantilla al detalle. Y los del rival, para que no haya excusas.</p>
-      <div class="cta-nums" id="cta-nums"></div>
-    </div>
-    <div class="cta-go"><span>📊</span>Ver<br>estadísticas</div>
-  </a>
-
-  <h2 class="section-title">Última hora</h2>
-  <article class="crisis" id="crisis">
-    <div class="tape">URGENTE</div>
-    <div class="comm">
-      <div class="kicker">Comunicado oficial nº 08 · Situación deportiva</div>
-      <h2>La Junta Directiva convoca una reunión de crisis tras una racha «histórica»</h2>
-      <div class="meta"><strong>28 de noviembre de 2026</strong> · Sede social (el bar de enfrente) · Datos oficiales de EA</div>
-
-      <div class="crisis-stats">
-        <div><b>7</b><small>Partidos</small></div>
-        <div class="good"><b>1</b><small>Victoria</small></div>
-        <div class="bad"><b>6</b><small>Derrotas</small></div>
-        <div class="bad"><b>9-19</b><small>Goles</small></div>
-        <div class="bad"><b>6</b><small>Derrotas seguidas</small></div>
-        <div class="bad"><b>Div. 6</b><small>La última</small></div>
+  <section class="matchday" aria-labelledby="md-title">
+    <div class="wrap">
+      <div>
+        <h1 id="md-title" class="md-label">Último partido<br><span id="md-when"></span></h1>
+        <div class="board" id="board">
+          <div class="team"><svg aria-hidden="true"><use href="#crest"/></svg><b>Mysting Team FC</b></div>
+          <div class="score" aria-live="polite">–</div>
+          <div class="team"><b>Rival</b></div>
+        </div>
+        <div class="md-foot" id="md-foot"></div>
+        <div class="md-links">
+          <a class="btn" href="estadisticas.html#partidos">Ver el partido en detalle</a>
+          <a class="btn ghost" href="estadisticas.html">Todas las estadísticas</a>
+        </div>
       </div>
-
-      <p>La Junta Directiva del Mysting Team FC se ha reunido de urgencia en un grupo de WhatsApp que la mitad de sus miembros tiene silenciado. Los números hablan solos y, sinceramente, preferiríamos que se callaran: <b>7 partidos, 1 victoria y 6 derrotas</b>, <b>9 goles a favor y 19 en contra</b> y <b>6 derrotas seguidas</b>. El club está en la <b>División 6</b>, que es la última. Hemos preguntado a EA si existe una séptima. De momento, no.</p>
-      <p>Nuestra única victoria, un 2-0 ante <b>los lavapies</b>, también está bajo revisión: según los datos oficiales, nuestros jugadores marcaron <b>un solo gol</b>. El otro nos lo regalaron ellos. Dicho de otra forma: el rival que mejor ha jugado para el Mysting en toda la temporada fue el propio rival.</p>
-      <p>Después llegó el desplome: <b>tres 0-3 seguidos</b> ante AC MATONGE243, Peterbos e Italian Job. El de AC MATONGE243 duró 21 minutos porque alguien se desconectó; la investigación sigue abierta y todos los sospechosos culpan al router. Y el día que por fin marcamos 4 goles, contra FC BXT, encajamos 5, para que nadie se acostumbre a lo bueno.</p>
-      <p>Sobre la plantilla: <b>El Moreno</b> ha vuelto de Chipiona, pero se dejó la puntería en la arena: 17 tiros y 3 goles. <b>Guijo</b> lleva 5 goles y un <b>0% de victorias</b>, un récord que la NASA quiere estudiar junto a los balones en órbita. <b>Palomillo</b>, el antiguo Palomo de Jerez, ya no manda balones a la grada: ahora directamente no tira, y aun así es el <b>único MVP</b> del club. <b>J Eptein</b> y <b>POLVORAIN</b> han jugado 2 y 3 partidos; la directiva les ha enviado la ubicación del estadio por si se habían perdido.</p>
-
-      <h3>Medidas adoptadas</h3>
-      <ul>
-        <li>Queda prohibida la frase «el siguiente lo ganamos» en el vestuario hasta nueva orden.</li>
-        <li><b>Leroy Merlin</b> levantará un muro en nuestra portería. Ya le sobran dos ladrillos y no sabe de dónde salen.</li>
-        <li><b>Porrazoski</b> ha pedido volver a su anterior equipo: «allí al menos las cosas llovían desde un solo lado».</li>
-        <li>Se instala un contador de derrotas en el WISMACHISMOPARK. Va por el 6, y la directiva exige que nunca llegue a dos cifras.</li>
-        <li>Cada jugador tendrá que revisar sus <a href="estadisticas.html#vestuario">banderas rojas en el Vestuario</a>. Hay para todos.</li>
-      </ul>
-
-      <p>La Junta quiere transmitir tranquilidad a la afición: el proyecto sigue intacto, la confianza en el cuerpo técnico es total y el presidente no piensa dimitir, sobre todo porque nadie sabe quién es.</p>
-      <p class="welcome">¡Aúpa Mysting! (aunque sea de rodillas)</p>
-      <div class="sig">— La Junta Directiva del Mysting Team FC (en funciones, y probablemente por poco tiempo)</div>
+      <aside class="season" aria-label="Temporada">
+        <h2>Temporada 26/27 <small id="season-sr"></small></h2>
+        <dl id="season-dl"></dl>
+        <div class="wdl" id="season-wdl"></div>
+        <div class="form" id="season-form"></div>
+      </aside>
     </div>
-  </article>
+  </section>
 
-  <h2 class="section-title">El nuevo once (casi)</h2>
-  <div class="pitch" id="pitch">
-    <svg class="lines" viewBox="0 0 160 100" preserveAspectRatio="none">
-      <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".4">
-        <rect x="3" y="3" width="154" height="94"/>
-        <line x1="80" y1="3" x2="80" y2="97"/>
-        <circle cx="80" cy="50" r="11"/>
-        <rect x="3" y="26" width="22" height="48"/><rect x="3" y="38" width="8" height="24"/>
-        <rect x="135" y="26" width="22" height="48"/><rect x="149" y="38" width="8" height="24"/>
-      </g>
-    </svg>
-  </div>
+  <section class="block wrap" id="actualidad" aria-labelledby="h-actualidad">
+    <h2 class="sec" id="h-actualidad">Actualidad</h2>
+    <div class="news">
+      <article class="story" id="cronica">
+        <div class="pic" id="cronica-pic" aria-hidden="true"></div>
+        <div class="txt">
+          <div class="cat">Crónica</div>
+          <h3 id="cronica-title">Cargando la última crónica</h3>
+          <div id="cronica-body"><p>Estamos leyendo los datos del último partido.</p></div>
+          <time id="cronica-time"></time>
+        </div>
+      </article>
+      <div class="side-news">
+        <a class="brief" href="#crisis" id="crisis-link">
+          <div class="cat alert">Comunicado oficial nº 08</div>
+          <h3>La Junta Directiva convoca una reunión de crisis tras una racha «histórica»</h3>
+          <time datetime="2026-11-28">28 de noviembre de 2026</time>
+        </a>
+        <a class="brief" href="#fichajes">
+          <div class="cat">Mercado de fichajes</div>
+          <h3>Siete fichajes, cero euros gastados y cero lecciones aprendidas</h3>
+          <time>Comunicados 01 a 07</time>
+        </a>
+        <a class="brief" href="estadisticas.html#vestuario">
+          <div class="cat">Vestuario</div>
+          <h3>Las banderas rojas de cada jugador, ya publicadas</h3>
+          <time>Se actualizan con cada partido</time>
+        </a>
+        <div class="wire">
+          <h3>Breves</h3>
+          <ul id="wire"></ul>
+        </div>
+      </div>
+    </div>
 
-  <h2 class="section-title">Comunicados oficiales</h2>
-  <section id="signings"></section>
+    <details class="crisis" id="crisis">
+      <summary>
+        <div>
+          <div class="cat">Comunicado oficial nº 08 · Situación deportiva</div>
+          <h3>La Junta Directiva convoca una reunión de crisis tras una racha «histórica»</h3>
+          <time datetime="2026-11-28">28 de noviembre de 2026, en la sede social (el bar de enfrente)</time>
+        </div>
+        <span class="more">Leer comunicado</span>
+      </summary>
+      <div class="body">
+        <div class="crisis-stats">
+          <div><b>7</b><small>Partidos</small></div>
+          <div class="good"><b>1</b><small>Victoria</small></div>
+          <div class="bad"><b>6</b><small>Derrotas</small></div>
+          <div class="bad"><b>9-19</b><small>Goles</small></div>
+          <div class="bad"><b>6</b><small>Derrotas seguidas</small></div>
+          <div class="bad"><b>Div. 6</b><small>La última</small></div>
+        </div>
+        <p>La Junta Directiva del Mysting Team FC se ha reunido de urgencia en un grupo de WhatsApp que la mitad de sus miembros tiene silenciado. Los números hablan solos y, sinceramente, preferiríamos que se callaran: <b>7 partidos, 1 victoria y 6 derrotas</b>, <b>9 goles a favor y 19 en contra</b> y <b>6 derrotas seguidas</b>. El club está en la <b>División 6</b>, que es la última. Hemos preguntado a EA si existe una séptima. De momento, no.</p>
+        <p>Nuestra única victoria, un 2-0 ante <b>los lavapies</b>, también está bajo revisión: según los datos oficiales, nuestros jugadores marcaron <b>un solo gol</b>. El otro nos lo regalaron ellos. Dicho de otra forma: el rival que mejor ha jugado para el Mysting en toda la temporada fue el propio rival.</p>
+        <p>Después llegó el desplome: <b>tres 0-3 seguidos</b> ante AC MATONGE243, Peterbos e Italian Job. El de AC MATONGE243 duró 21 minutos porque alguien se desconectó; la investigación sigue abierta y todos los sospechosos culpan al router. Y el día que por fin marcamos 4 goles, contra FC BXT, encajamos 5, para que nadie se acostumbre a lo bueno.</p>
+        <p>Sobre la plantilla: <b>El Moreno</b> ha vuelto de Chipiona, pero se dejó la puntería en la arena: 17 tiros y 3 goles. <b>Guijo</b> lleva 5 goles y un <b>0% de victorias</b>, un récord que la NASA quiere estudiar junto a los balones en órbita. <b>Palomillo</b>, el antiguo Palomo de Jerez, ya no manda balones a la grada: ahora directamente no tira, y aun así es el <b>único MVP</b> del club. <b>J Eptein</b> y <b>POLVORAIN</b> han jugado 2 y 3 partidos; la directiva les ha enviado la ubicación del estadio por si se habían perdido.</p>
+        <h4>Medidas adoptadas</h4>
+        <ul>
+          <li>Queda prohibida la frase «el siguiente lo ganamos» en el vestuario hasta nueva orden.</li>
+          <li><b>Leroy Merlin</b> levantará un muro en nuestra portería. Ya le sobran dos ladrillos y no sabe de dónde salen.</li>
+          <li><b>Porrazoski</b> ha pedido volver a su anterior equipo: «allí al menos las cosas llovían desde un solo lado».</li>
+          <li>Se instala un contador de derrotas en el WISMACHISMOPARK. Va por el 6, y la directiva exige que nunca llegue a dos cifras.</li>
+          <li>Cada jugador tendrá que revisar sus <a href="estadisticas.html#vestuario">banderas rojas en el Vestuario</a>. Hay para todos.</li>
+        </ul>
+        <p>La Junta quiere transmitir tranquilidad a la afición: el proyecto sigue intacto, la confianza en el cuerpo técnico es total y el presidente no piensa dimitir, sobre todo porque nadie sabe quién es.</p>
+        <p class="welcome">¡Aúpa Mysting! (aunque sea de rodillas)</p>
+        <div class="sig">La Junta Directiva del Mysting Team FC (en funciones, y probablemente por poco tiempo)</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="block wrap" id="plantilla" aria-labelledby="h-plantilla">
+    <div class="sec-row">
+      <h2 class="sec" id="h-plantilla">Primer equipo</h2>
+      <a class="more-link" href="estadisticas.html#plantilla">Plantilla completa</a>
+    </div>
+    <div class="squad" id="squad"><p class="muted">Cargando la plantilla…</p></div>
+  </section>
+
+  <section class="statband" aria-labelledby="h-stats">
+    <div class="wrap">
+      <div>
+        <h2 id="h-stats">Centro de estadísticas</h2>
+        <p>Cada partido con las notas de todos los jugadores, el pichichi, los MVPs, la plantilla por posiciones y el vestuario. Datos oficiales de EA.</p>
+        <div class="nums" id="band-nums"></div>
+      </div>
+      <a class="btn big" href="estadisticas.html">Abrir estadísticas</a>
+    </div>
+  </section>
+
+  <section class="block wrap" id="fichajes" aria-labelledby="h-fichajes">
+    <h2 class="sec" id="h-fichajes">Fichajes 26/27</h2>
+    <p class="intro">La Dirección Deportiva, tras una exhaustiva auditoría de lo que pasó la temporada pasada (mejor no hablar de ello), presenta a las nuevas incorporaciones del club. Ninguno ha jugado nunca con nosotros, y eso ya es una ventaja competitiva.</p>
+    <div class="pitch" id="pitch">
+      <svg class="lines" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".4">
+          <rect x="3" y="3" width="154" height="94"/>
+          <line x1="80" y1="3" x2="80" y2="97"/>
+          <circle cx="80" cy="50" r="11"/>
+          <rect x="3" y="26" width="22" height="48"/><rect x="3" y="38" width="8" height="24"/>
+          <rect x="135" y="26" width="22" height="48"/><rect x="149" y="38" width="8" height="24"/>
+        </g>
+      </svg>
+    </div>
+    <div id="signings"></div>
+  </section>
 </main>
 
-<footer>
-  <svg class="crest" viewBox="0 0 200 240"><use href="#crest"/></svg>
-  <div>Mysting Team FC · Clubes Pro · Dirección Deportiva (o lo que queda de ella)</div>
-  <div style="margin-top:6px;font-size:12px">Cualquier parecido con exjugadores reales es completamente intencionado.</div>
-</footer>
-
+<script src="js/club.js"></script>
 <script>
 /* ================== DATOS DE LOS FICHAJES ================== */
 const players = [
@@ -413,7 +487,7 @@ function hairSVG(style, c){
 function avatarSVG(p){
   const {skin,hair,hairColor} = p.look;
   const gk = p.gk;
-  const kit = gk ? "#3bbf3b" : "#1c2a72";
+  const kit = gk ? "#3bbf3b" : "#15293f";
   const pid = "pat-"+p.id;
   const back = hair==="afro" ? hairSVG(hair,hairColor) : "";
   const front = hair!=="afro" ? hairSVG(hair,hairColor) : "";
@@ -421,8 +495,8 @@ function avatarSVG(p){
   <svg class="avatar" viewBox="0 0 200 240">
     <defs>
       <pattern id="${pid}" width="22" height="16" patternUnits="userSpaceOnUse">
-        <path d="M0 14 L11 4 L22 14" fill="none" stroke="#22c3a6" stroke-width="2" opacity=".55"/>
-        <path d="M0 8 L11 -2 L22 8" fill="none" stroke="#3b5bd6" stroke-width="1.5" opacity=".6"/>
+        <path d="M0 14 L11 4 L22 14" fill="none" stroke="#1c8c88" stroke-width="2" opacity=".55"/>
+        <path d="M0 8 L11 -2 L22 8" fill="none" stroke="#6d4fc2" stroke-width="1.5" opacity=".6"/>
       </pattern>
       <linearGradient id="sh-${p.id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
     </defs>
@@ -438,7 +512,7 @@ function avatarSVG(p){
     <!-- escudo pequeño -->
     <use href="#crest" x="122" y="168" width="18" height="22"/>
     <!-- dorsal en pecho -->
-    <text x="74" y="214" font-family="Bebas Neue, Impact" font-size="34" fill="#fff" text-anchor="middle" opacity=".92">${p.num}</text>
+    <text x="74" y="214" font-family="Barlow Condensed, Arial Narrow" font-weight="800" font-size="34" fill="#fff" text-anchor="middle" opacity=".92">${p.num}</text>
     <!-- orejas + cabeza -->
     <ellipse cx="62" cy="94" rx="7" ry="11" fill="${skin}"/>
     <ellipse cx="138" cy="94" rx="7" ry="11" fill="${skin}"/>
@@ -456,12 +530,12 @@ function avatarSVG(p){
   </svg>`;
 }
 
-/* ================== RENDER ================== */
-const crestUse = `<svg class="mini-crest" viewBox="0 0 200 240"><use href="#crest"/></svg>`;
+/* ================== RENDER DE FICHAJES ================== */
+const crestUse = `<svg class="mini-crest" viewBox="0 0 200 240" aria-hidden="true"><use href="#crest"/></svg>`;
 
 document.getElementById("signings").innerHTML = players.map((p,i)=>`
-  <article class="signing" id="${p.id}" data-num="${p.num}">
-    <div class="card ${p.gk?"gk":""}">
+  <article class="signing" id="${p.id}">
+    <div class="card ${p.gk?"gk":""}" aria-hidden="true">
       <div class="num">${p.num}</div>
       <div class="pos">${p.pos}</div>
       <div class="flag">${flagSVG(p.flag)}</div>
@@ -473,15 +547,14 @@ document.getElementById("signings").innerHTML = players.map((p,i)=>`
         <div class="last">${p.last}</div>
         <div class="stats">${p.stats.map(s=>`<span>${s}</span>`).join("")}</div>
       </div>
-      <div class="shine"></div>
     </div>
     <div class="comm">
-      <div class="kicker">Comunicado oficial nº ${String(i+1).padStart(2,"0")} · ${p.posLong}</div>
-      <h2>${p.title}</h2>
-      <div class="meta"><strong>${p.first} ${p.last}</strong> · Dorsal ${p.num} · ${p.country}</div>
+      <div class="cat">Comunicado oficial nº ${String(i+1).padStart(2,"0")}, ${p.posLong.toLowerCase()}</div>
+      <h3>${p.title}</h3>
+      <div class="meta"><strong>${p.first} ${p.last}</strong>, dorsal ${p.num}, llega desde ${p.country}</div>
       ${p.body.map(t=>`<p>${t}</p>`).join("")}
       <p class="welcome">${p.welcome}</p>
-      <div class="sig">— La Dirección Deportiva del Mysting Team FC</div>
+      <div class="sig">La Dirección Deportiva del Mysting Team FC</div>
     </div>
   </article>`).join("");
 
@@ -492,40 +565,112 @@ pitch.insertAdjacentHTML("beforeend",
   ghosts.map(([n,x,y,l])=>`<div class="dot ghost" style="left:${x}%;top:${y}%"><b>${n}</b><small>${l}</small></div>`).join("")
 );
 
-const news = [
-  "URGENTE: 6 derrotas seguidas, la Junta Directiva en reunión de crisis",
-  "Los lavapies nos marcan un gol a favor: única alegría de la temporada",
-  "ÚLTIMA HORA: Poyamba se ha vuelto a cambiar el look",
+const breves = [
+  "Poyamba se ha vuelto a cambiar el look",
   "Encontrado un balón de Palomo de Jerez en Marte",
-  "Er Katanazo pide que le devuelvan la katana \"para cortar el jamón\"",
+  "Er Katanazo pide que le devuelvan la katana «para cortar el jamón»",
   "Polvorita Flow Bacano ficha por un club hípico",
-  "El Moreno visto por última vez en Chipiona",
-  "Er Feito, suplente del aguador en un solteros contra casados",
   "Leroy Merlin ya ha montado el banquillo nuevo (le sobran 2 tornillos)",
-  "McPollo sigue de pie: lleva 214 días sin sentarse",
-  "PORRAZOSKI: \"Aquí no llueven tantas cosas como en mi anterior equipo\""
+  "McPollo sigue de pie: lleva 214 días sin sentarse"
 ];
-const t = news.map(n=>`<span>⚽ ${n}</span>`).join("");
-document.getElementById("ticker").innerHTML = t + t;
+document.getElementById("wire").innerHTML = breves.map(n => `<li>${n}</li>`).join("");
 
-/* ================== ACCESO A ESTADÍSTICAS ================== */
-/* Botón flotante: se oculta mientras el bloque grande de estadísticas está a la vista */
-document.body.insertAdjacentHTML("beforeend", `<a class="fab" id="fab" href="estadisticas.html">📊 Estadísticas</a>`);
-const fab = document.getElementById("fab");
-new IntersectionObserver(([e]) => fab.classList.toggle("hide", e.isIntersecting)).observe(document.getElementById("stats-cta"));
+/* El comunicado de crisis se abre al llegar desde un enlace */
+function openCrisis(){ if (location.hash === "#crisis") document.getElementById("crisis").open = true; }
+window.addEventListener("hashchange", openCrisis); openCrisis();
 
-/* Números en vivo del club dentro del bloque */
+/* ================== DATOS DEL CLUB (EA) ================== */
+const {esc, oppCrest, fecha, hora, POS, TIPOS, initials} = Club;
+const RES = {W:"Victoria", D:"Empate", L:"Derrota"};
+const nota = r => r.toLocaleString("es-ES", {maximumFractionDigits:1});
+const RESCOL = {W:"var(--win)", D:"var(--draw)", L:"var(--loss)"};
+
 fetch("data/club.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-  const o = d.club.overall, last = d.matches[0];
+  const o = d.club.overall, ms = d.matches, last = ms[0];
+  const pro = {}; d.members.forEach(m => pro[m.name] = m.proName || m.name);
+  const nm = n => esc(pro[n] || n);
+  const ours = `<svg aria-hidden="true"><use href="#crest"/></svg>`;
+
+  /* Marcador del último partido */
+  if (last) {
+    document.getElementById("md-when").innerHTML = `<b>${TIPOS[last.type] || ""}</b>, ${fecha(last.ts)}, ${hora(last.ts)}`;
+    document.getElementById("board").innerHTML = `
+      <div class="team">${ours}<b>${esc(d.club.name)}</b></div>
+      <div class="score" aria-label="${last.us.goals} a ${last.opp.goals}">${last.us.goals}<i>–</i>${last.opp.goals}</div>
+      <div class="team">${oppCrest(last.opp.name)}<b>${esc(last.opp.name)}</b></div>`;
+    const sc = last.us.players.filter(p => p.goals).sort((a,b) => b.goals - a.goals)
+      .map(p => `<b>${nm(p.name)}</b>${p.goals > 1 ? " " + p.goals : ""}`).join(", ");
+    document.getElementById("md-foot").innerHTML =
+      `<span class="md-result" style="--res:${RESCOL[last.result]}">${RES[last.result]}</span>` +
+      (sc ? `<span class="goals">Goles: ${sc}</span>` : "") +
+      (last.dnf ? `<span>Terminó antes de tiempo por desconexión</span>` : "");
+  }
+
+  /* Temporada */
+  const cell = (l, v) => `<div><dt>${l}</dt><dd>${v}</dd></div>`;
+  document.getElementById("season-sr").textContent = `Skill rating ${o.skillRating}`;
+  document.getElementById("season-dl").innerHTML =
+    cell("Partidos", o.gamesPlayed) + cell("Victorias", o.wins) + cell("Empates", o.ties) +
+    cell("Derrotas", o.losses) + cell("Goles a favor", o.goals) + cell("Goles en contra", o.goalsAgainst);
+  const pct = n => o.gamesPlayed ? (n / o.gamesPlayed * 100) + "%" : "0";
+  document.getElementById("season-wdl").innerHTML =
+    `<i class="w" style="width:${pct(o.wins)}"></i><i class="d" style="width:${pct(o.ties)}"></i><i class="l" style="width:${pct(o.losses)}"></i>`;
+  const five = ms.slice(0, 5);
+  document.getElementById("season-form").innerHTML = `<span>Últimos ${five.length}, del más reciente al más antiguo</span>` +
+    five.map(m => `<i class="chip ${m.result}" title="${RES[m.result]} ${m.us.goals}-${m.opp.goals} ante ${esc(m.opp.name)}">${m.result === "W" ? "V" : m.result === "D" ? "E" : "D"}</i>`).join("");
+
+  /* Crónica automática del último partido */
+  if (last) {
+    const gf = last.us.goals, ga = last.opp.goals, opp = esc(last.opp.name);
+    const title = last.result === "W" ? (gf - ga >= 3 ? `Goleada del Mysting: ${gf}-${ga} a ${opp}` : `Victoria por ${gf}-${ga} ante ${opp}`)
+      : last.result === "D" ? `Empate a ${gf} ante ${opp}` : `Derrota por ${gf}-${ga} ante ${opp}`;
+    const scorers = last.us.players.filter(p => p.goals).sort((a,b) => b.goals - a.goals);
+    const scTxt = scorers.map(p => `<b>${nm(p.name)}</b>${p.goals > 2 ? " (hat-trick)" : p.goals === 2 ? " (doblete)" : ""}`);
+    const list = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0] || "";
+    const ownGoals = gf - scorers.reduce((s, p) => s + p.goals, 0);
+    let p1 = last.result === "W" ? `El Mysting Team FC se impuso por ${gf}-${ga} a ${opp}.`
+      : last.result === "D" ? `Reparto de puntos ante ${opp}: ${gf}-${ga}.`
+      : `El Mysting Team FC cayó por ${gf}-${ga} ante ${opp}.`;
+    if (scorers.length) p1 += gf === 1 ? ` El gol fue obra de ${list(scTxt)}.` : ` Los goles llevaron la firma de ${list(scTxt)}.`;
+    if (ownGoals > 0) p1 += ` ${ownGoals === 1 ? "Otro gol lo marcó" : ownGoals + " goles los marcó"} el propio rival, que también cuenta.`;
+    if (!gf) p1 += " No marcamos, y eso que lo intentamos.";
+    const mvp = last.us.players.find(p => p.mom), oppMvp = last.opp.players.find(p => p.mom);
+    const best = [...last.us.players].sort((a,b) => b.rating - a.rating)[0];
+    let p2 = mvp ? `${nm(mvp.name)} fue el MVP del partido con un ${nota(mvp.rating)}${mvp.assists ? ` y ${mvp.assists} ${mvp.assists === 1 ? "asistencia" : "asistencias"}` : ""}.`
+      : oppMvp ? `El MVP se lo llevó ${esc(oppMvp.name)}, del rival. El mejor de los nuestros fue ${best ? nm(best.name) + ", con un " + nota(best.rating) : "nadie"}.`
+      : best ? `El mejor de los nuestros fue ${nm(best.name)}, con un ${nota(best.rating)}.` : "";
+    if (last.dnf) p2 += " El partido terminó antes de tiempo por una desconexión.";
+    const w = five.filter(m => m.result === "W").length, dr = five.filter(m => m.result === "D").length, l = five.filter(m => m.result === "L").length;
+    const p3 = `En los últimos ${five.length} partidos el equipo suma ${w} ${w === 1 ? "victoria" : "victorias"}, ${dr} ${dr === 1 ? "empate" : "empates"} y ${l} ${l === 1 ? "derrota" : "derrotas"}. ` +
+      (w >= 4 ? "La Junta Directiva ha desconvocado la reunión de crisis." : l >= 4 ? "La Junta Directiva vuelve a buscar el grupo de WhatsApp." : "La Junta Directiva vigila de cerca.");
+    document.getElementById("cronica-title").innerHTML = title;
+    document.getElementById("cronica-body").innerHTML = [p1, p2, p3].filter(Boolean).map(t => `<p>${t}</p>`).join("");
+    document.getElementById("cronica-time").textContent = `${TIPOS[last.type] || "Partido"}, ${fecha(last.ts)}`;
+    const star = mvp || best;
+    document.getElementById("cronica-pic").innerHTML = star ? `<div class="mvp"><small>${mvp ? "MVP del partido" : "Mejor nota del Mysting"}</small><b>${nm(star.name)}</b><span>${nota(star.rating)}</span></div>` : "";
+  }
+
+  /* Primer equipo */
+  const order = {forward:0, midfielder:1, defender:2, goalkeeper:3};
+  const ab = {forward:"DEL", midfielder:"MED", defender:"DEF", goalkeeper:"POR"};
+  document.getElementById("squad").innerHTML = [...d.members]
+    .sort((a,b) => (order[a.favoritePosition] ?? 9) - (order[b.favoritePosition] ?? 9) || b.gamesPlayed - a.gamesPlayed)
+    .map(m => `<a class="pl" href="estadisticas.html#plantilla">
+      <div class="top" aria-hidden="true"><div class="ovr">${m.proOverall || "–"}<small>${ab[m.favoritePosition] || ""}</small></div><div class="ini">${esc(initials(m.proName || m.name))}</div></div>
+      <div class="who"><b>${esc(m.proName || m.name)}</b><small>${esc(m.name)}, ${(POS[m.favoritePosition] || "").toLowerCase()}</small></div>
+      <dl><div><dt>PJ</dt><dd>${m.gamesPlayed}</dd></div><div><dt>Goles</dt><dd>${m.goals}</dd></div><div><dt>Asist.</dt><dd>${m.assists}</dd></div><div><dt>MVP</dt><dd>${m.mom}</dd></div></dl>
+    </a>`).join("");
+
+  /* Banda de estadísticas */
   const top = [...d.members].sort((a,b) => b.goals - a.goals)[0];
-  const cell = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  document.getElementById("cta-nums").innerHTML =
-    cell(o.gamesPlayed, "Partidos") +
-    cell(`${o.wins}-${o.ties}-${o.losses}`, "V-E-D") +
-    (last ? cell(`${last.us.goals}-${last.opp.goals}`, "Último · " + esc(last.opp.name).slice(0, 14)) : "") +
-    (top && top.goals ? cell(top.goals, "Pichichi · " + esc(top.proName || top.name)) : "");
-}).catch(() => {});
+  const n = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
+  document.getElementById("band-nums").innerHTML =
+    n(o.gamesPlayed, "Partidos") + n(`${o.wins}-${o.ties}-${o.losses}`, "Victorias, empates, derrotas") +
+    n(o.goals, "Goles a favor") + (top && top.goals ? n(esc(top.proName || top.name), `Pichichi, ${top.goals} goles`) : "");
+}).catch(() => {
+  document.getElementById("cronica-title").textContent = "No se han podido cargar los datos";
+  document.getElementById("cronica-body").innerHTML = "<p>Recarga la página en unos segundos.</p>";
+});
 </script>
 </body>
 </html>
