@@ -683,14 +683,14 @@ fetch("data/club.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : Promise.
     const title = last.result === "W" ? (gf - ga >= 3 ? `Goleada del Mysting: ${gf}-${ga} a ${opp}` : `Victoria por ${gf}-${ga} ante ${opp}`)
       : last.result === "D" ? `Empate a ${gf} ante ${opp}` : `Derrota por ${gf}-${ga} ante ${opp}`;
     const scorers = last.us.players.filter(p => p.goals).sort((a,b) => b.goals - a.goals);
-    const scTxt = scorers.map(p => `<b>${nm(p.name)}</b>${p.goals > 2 ? " (hat-trick)" : p.goals === 2 ? " (doblete)" : ""}`);
+    const scTxt = scorers.map(p => `<b>${nm(p.name)}</b>${p.goals > 3 ? ` (${p.goals} goles)` : p.goals === 3 ? " (hat-trick)" : p.goals === 2 ? " (doblete)" : ""}`);
     const list = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0] || "";
     const ownGoals = gf - scorers.reduce((s, p) => s + p.goals, 0);
     let p1 = last.result === "W" ? `El Mysting Team FC se impuso por ${gf}-${ga} a ${opp}.`
       : last.result === "D" ? `Reparto de puntos ante ${opp}: ${gf}-${ga}.`
       : `El Mysting Team FC cayó por ${gf}-${ga} ante ${opp}.`;
     if (scorers.length) p1 += gf === 1 ? ` El gol fue obra de ${list(scTxt)}.` : ` Los goles llevaron la firma de ${list(scTxt)}.`;
-    if (ownGoals > 0) p1 += ` ${ownGoals === 1 ? "Otro gol lo marcó" : ownGoals + " goles los marcó"} el propio rival, que también cuenta.`;
+    if (ownGoals > 0) p1 += ownGoals === 1 ? " EA no atribuye un gol a ninguno de los nuestros: fue un bot o el propio rival, pero cuenta igual." : ` EA no atribuye ${ownGoals} goles a ninguno de los nuestros: fueron los bots o el propio rival, pero cuentan igual.`;
     if (!gf) p1 += " No marcamos, y eso que lo intentamos.";
     const mvp = last.us.players.find(p => p.mom), oppMvp = last.opp.players.find(p => p.mom);
     const best = [...last.us.players].sort((a,b) => b.rating - a.rating)[0];
